@@ -31,6 +31,15 @@ npm install
 3. En el menú izquierdo entra a **SQL Editor**, pulsa **New query**, pega **todo** el contenido de
    [`supabase/01_esquema.sql`](supabase/01_esquema.sql) y pulsa **Run**. Debe decir *Success*.
 4. Repite con [`supabase/02_productos_ejemplo.sql`](supabase/02_productos_ejemplo.sql) (los productos de ejemplo).
+5. Repite con [`supabase/03_panel.sql`](supabase/03_panel.sql) (funciones del panel de administrador).
+
+### 3b. Crear tu usuario de administrador
+1. En Supabase: **Authentication → Users → Add user → Create new user**. Escribe tu correo y una
+   contraseña segura y marca **Auto Confirm User**.
+2. Abre [`supabase/04_hacerme_admin.sql`](supabase/04_hacerme_admin.sql), cambia `TU-CORREO@ejemplo.com`
+   por tu correo, pégalo en el **SQL Editor** y pulsa **Run**. Debe decir *1 row*.
+3. **Importante:** en **Authentication → Sign In / Providers** desactiva **Allow new users to sign up**, para
+   que nadie más pueda crearse una cuenta. (Aunque alguien lo lograra, no tendría permiso de administrador.)
 
 ### 4. Conectar la tienda con Supabase
 1. En Supabase pulsa el botón **Connect** (arriba) o entra a **Project Settings → API Keys**.
@@ -48,13 +57,34 @@ npm run dev
 ```
 Abre <http://localhost:3000> en el navegador. Para detener el servidor, pulsa **Ctrl + C** en la terminal.
 
+El panel de administrador está en <http://localhost:3000/admin>.
+
+---
+
+## Panel de administrador (`/admin`)
+
+| Sección | Qué haces ahí |
+|---|---|
+| **Inicio** | Pedidos nuevos por confirmar, ventas y ganancia del mes, tallas con la última unidad |
+| **Pedidos** | Ver cada pedido, cambiar su estado y escribirle al cliente por WhatsApp con mensajes listos |
+| **Productos** | Crear, editar, ocultar o borrar productos; fotos desde el celular; stock por talla; costo y ganancia |
+| **Ganancias** | Ganancia por mes y por pedido (solo pedidos pagados y entregados) |
+| **Ajustes** | Tu WhatsApp, costo de envío, monto para envío gratis y datos bancarios |
+
+**Estados de un pedido:** nuevo → confirmado → pagado → entregado (o cancelado).
+- Al **confirmar** (o marcar pagado directamente) se **descuenta el stock**. Si ya no hay stock de una talla, no deja confirmar.
+- Al **cancelar** se **devuelve el stock** que se había descontado.
+- Los **datos bancarios** solo se envían en el mensaje "Confirmar y enviar datos bancarios": nunca se muestran en la tienda.
+
 ---
 
 ## Estructura del proyecto
 
 | Carpeta / archivo | Qué contiene |
 |---|---|
-| `src/app/` | Las páginas (portada, catálogo, producto, páginas de ayuda) |
+| `src/app/(tienda)/` | Las páginas de la tienda (portada, catálogo, producto, pedido, ayuda) |
+| `src/app/admin/` | El panel de administrador |
+| `src/proxy.ts` | Protege el panel: sin sesión, manda al inicio de sesión |
 | `src/components/` | Piezas reutilizables (tarjeta de producto, galería, filtros…) |
 | `src/lib/tienda.ts` | Nombre de la tienda, aviso legal y textos generales |
 | `src/lib/tallas.ts` | Guías de tallas |

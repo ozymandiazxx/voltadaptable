@@ -181,6 +181,11 @@ revoke insert, update, delete on public.pedido_items from anon, authenticated;
 revoke insert, update, delete on public.administradores from anon, authenticated;
 grant update (referencia_pago, nota_interna) on public.pedidos to authenticated;
 
+-- Los datos bancarios solo los lee el administrador (vía admin_ajustes):
+-- el público solo puede leer estas columnas de "ajustes".
+revoke select on public.ajustes from anon, authenticated;
+grant select (id, costo_envio, envio_gratis_desde, whatsapp, actualizado_en) on public.ajustes to anon, authenticated;
+
 -- Los visitantes anónimos solo leen.
 revoke insert, update, delete on public.categorias, public.productos, public.producto_costos,
   public.variantes, public.fotos, public.ajustes from anon;

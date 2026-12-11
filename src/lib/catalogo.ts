@@ -28,7 +28,6 @@ export type Ajustes = {
   costoEnvio: number;
   envioGratisDesde: number;
   whatsapp: string;
-  datosBancarios: string;
 };
 
 type Fila = {
@@ -98,14 +97,13 @@ export const listarCategorias = cache(async (): Promise<Categoria[]> => {
 export const obtenerAjustes = cache(async (): Promise<Ajustes> => {
   const { data, error } = await supabasePublico()
     .from("ajustes")
-    .select("costo_envio, envio_gratis_desde, whatsapp, datos_bancarios")
+    .select("costo_envio, envio_gratis_desde, whatsapp")
     .maybeSingle();
   if (error) throw new Error("No se pudieron cargar los ajustes: " + error.message);
   return {
     costoEnvio: Number(data?.costo_envio ?? 6),
     envioGratisDesde: Number(data?.envio_gratis_desde ?? 120),
     whatsapp: data?.whatsapp ?? "",
-    datosBancarios: data?.datos_bancarios ?? "",
   };
 });
 

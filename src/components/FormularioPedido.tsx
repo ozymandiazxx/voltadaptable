@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { enviarPedido, revisarCarrito, type CarritoRevisado } from "@/app/pedido/acciones";
+import { enviarPedido, revisarCarrito, type CarritoRevisado } from "@/app/(tienda)/pedido/acciones";
 import { SelectorCantidad } from "@/components/Carrito";
 import { carrito, useCarrito } from "@/lib/carrito";
 import { dinero } from "@/lib/tienda";
