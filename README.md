@@ -37,6 +37,7 @@ npm install
 2. Copia el archivo `.env.example`, renombra la copia a **`.env.local`** y completa:
    - `NEXT_PUBLIC_SUPABASE_URL`: la **Project URL** (`https://xxxx.supabase.co`).
    - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`: la **Publishable key** (empieza con `sb_publishable_`).
+   - `SUPABASE_SECRET_KEY`: la **Secret key** (empieza con `sb_secret_`). Solo la usa el servidor para guardar pedidos.
 
 > `.env.local` contiene tus claves y **nunca se sube a Git**.
 > **Nunca** pegues la clave *secret* (`sb_secret_…`) en un archivo que empiece con `NEXT_PUBLIC_`.
@@ -70,6 +71,18 @@ Abre <http://localhost:3000> en el navegador. Para detener el servidor, pulsa **
 - **Pedidos:** se crean con la función `crear_pedido`, que calcula precios y totales **en el servidor**.
 - **Stock:** se descuenta al **confirmar** el pedido, se devuelve al **cancelarlo** y nunca queda negativo.
 - **Envío:** $6 a todo el país; gratis si el subtotal es mayor a $120 (editable en la tabla `ajustes`).
+
+## Cómo funciona un pedido
+
+1. El cliente agrega productos al carrito (se guarda en su navegador aunque cierre la página).
+2. En `/pedido` el **servidor** revisa precios, stock y calcula envío y total. Si alguien cambia precios
+   en su navegador, el servidor los corrige.
+3. Al enviar, se valida el formulario y se guarda el pedido con su número (#1001, #1002…), en estado **nuevo**.
+4. El cliente ve la página de "Gracias" y envía el resumen por WhatsApp.
+5. El pedido queda **sujeto a verificación de talla y stock**. Los datos bancarios se envían solo después de confirmar.
+
+**Protección contra pedidos basura:** campo trampa invisible para robots, tiempo mínimo para llenar el formulario,
+máximo 3 pedidos por teléfono y 5 por conexión cada hora.
 
 ## Textos que debes revisar
 - `src/app/envios/page.tsx`: tiempos de entrega.

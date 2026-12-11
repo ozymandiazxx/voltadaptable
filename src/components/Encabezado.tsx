@@ -2,6 +2,7 @@ import Link from "next/link";
 import { TIENDA, dinero } from "@/lib/tienda";
 import type { Categoria } from "@/lib/catalogo";
 import { MenuMovil } from "@/components/MenuMovil";
+import { BotonCarrito } from "@/components/Carrito";
 
 export function Encabezado({ categorias, gratisDesde }: { categorias: Categoria[]; gratisDesde: number }) {
   const enlaces = [
@@ -35,7 +36,7 @@ export function Encabezado({ categorias, gratisDesde }: { categorias: Categoria[
                 <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
               </svg>
             </Link>
-            {/* Fase 2: aquí va el botón del carrito */}
+            <BotonCarrito />
           </div>
         </div>
       </header>

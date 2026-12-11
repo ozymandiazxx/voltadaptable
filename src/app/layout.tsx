@@ -4,6 +4,7 @@ import "./globals.css";
 import { Encabezado } from "@/components/Encabezado";
 import { Pie } from "@/components/Pie";
 import { FaltaConfigurar } from "@/components/FaltaConfigurar";
+import { PanelCarrito } from "@/components/Carrito";
 import { supabaseConfigurado } from "@/lib/supabase/publico";
 import { TIENDA } from "@/lib/tienda";
 import { listarCategorias, obtenerAjustes, type Ajustes, type Categoria } from "@/lib/catalogo";
@@ -42,6 +43,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           {supabaseConfigurado() ? children : <FaltaConfigurar />}
         </main>
         <Pie ajustes={ajustes} />
+        <PanelCarrito costoEnvio={ajustes?.costoEnvio ?? 6} gratisDesde={ajustes?.envioGratisDesde ?? 120} />
       </body>
     </html>
   );

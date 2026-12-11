@@ -51,7 +51,12 @@ export default async function PaginaProducto({ params }: PageProps<"/producto/[s
             </div>
 
             <div className="mt-8">
-              <SelectorTalla nombre={p.nombre} variantes={p.variantes} tipo={p.tipoTalla} whatsapp={ajustes.whatsapp} />
+              <SelectorTalla
+                producto={{ slug: p.slug, nombre: p.nombre, precio: p.precio, foto: p.fotos[0]?.url ?? "" }}
+                variantes={p.variantes}
+                tipo={p.tipoTalla}
+                whatsapp={ajustes.whatsapp}
+              />
             </div>
 
             <ul className="mt-6 space-y-3 border-y border-linea py-5 text-sm">
