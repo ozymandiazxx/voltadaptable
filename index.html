@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zancada · Ropa y zapatillas originales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--negro:#111;--gris:#f4f4f4;--medio:#6e6e73;--linea:#e5e5e5;--acento:#d6ff3f}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--negro);background:#fff;line-height:1.5}
+  button,select{font:inherit;color:inherit;cursor:pointer}
+  a{color:inherit;text-decoration:none}
+  .titulo{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1}
+  .aviso{background:var(--gris);text-align:center;font-size:12px;padding:8px 16px;font-weight:500}
+  header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--linea);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 5vw}
+  .logo{font-size:28px;letter-spacing:1px}
+  nav{display:flex;gap:28px;font-weight:600;font-size:15px}
+  nav a:hover{text-decoration:underline;text-underline-offset:6px}
+  .btn{display:inline-block;border:0;border-radius:99px;background:var(--negro);color:#fff;font-weight:600;padding:12px 24px;transition:opacity .2s}
+  .btn:hover{opacity:.75}
+  .btn.claro{background:#fff;color:var(--negro)}
+  .bolsa-btn{padding:9px 18px;white-space:nowrap}
+
+  .hero{background:var(--negro);color:#fff;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:20px;padding:64px 5vw;overflow:hidden}
+  .hero h1{font-size:clamp(52px,8.5vw,128px)}
+  .hero h1 span{color:var(--acento)}
+  .hero p{max-width:440px;margin:20px 0 28px;color:#cfcfcf;font-size:17px}
+  .hero svg{width:100%;max-width:560px;justify-self:center;transform:rotate(-14deg);filter:drop-shadow(0 30px 30px rgba(0,0,0,.6))}
+
+  section{padding:56px 5vw}
+  .cabecera{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px}
+  h2{font-size:clamp(32px,4vw,48px)}
+  .filtros{display:flex;flex-wrap:wrap;gap:8px}
+  .filtros button{border:1px solid var(--linea);background:#fff;border-radius:99px;padding:8px 18px;font-weight:500;font-size:14px}
+  .filtros button[aria-pressed=true]{background:var(--negro);border-color:var(--negro);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:32px 16px}
+  .card{display:flex;flex-direction:column;gap:4px}
+  .foto{position:relative;aspect-ratio:1;background:var(--gris);display:grid;place-items:center;overflow:hidden;margin-bottom:10px}
+  .foto svg{width:82%;transition:transform .35s}
+  .foto img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+  .card:hover .foto>*:not(.etiqueta){transform:scale(1.07)}
+  .etiqueta{position:absolute;top:12px;left:12px;background:#fff;font-size:12px;font-weight:700;padding:4px 10px}
+  .card h3{font-size:16px;font-weight:600}
+  .card .tipo{color:var(--medio);font-size:14px}
+  .precio{font-weight:700}
+  .precio s{color:var(--medio);font-weight:400;margin-left:8px}
+  .acciones{display:flex;gap:8px;margin-top:10px}
+  .acciones select{flex:0 0 96px;border:1px solid var(--linea);border-radius:99px;padding:0 10px;background:#fff;font-size:14px}
+  .acciones .btn{flex:1;padding:10px;font-size:14px}
+
+  .pasos{background:var(--gris)}
+  .pasos ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:24px}
+  .pasos li{background:#fff;padding:28px}
+  .pasos b{display:block;font-size:44px;margin-bottom:8px}
+  .pasos h3{font-size:17px;margin-bottom:4px}
+  .pasos p{color:var(--medio);font-size:14px}
+
+  .cta{text-align:center;background:var(--acento)}
+  .cta p{margin:10px 0 22px}
+  footer{background:var(--negro);color:#a8a8a8;padding:40px 5vw;font-size:13px}
+  footer .titulo{color:#fff;font-size:26px;margin-bottom:10px}
+  footer p{max-width:620px;margin-bottom:8px}
+
+  dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(420px,100%);border:0;padding:24px;color:var(--negro)}
+  dialog::backdrop{background:rgba(0,0,0,.5)}
+  .dlg-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .cerrar{border:0;background:none;font-size:28px;line-height:1}
+  .item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--linea);font-size:14px}
+  .item button{border:0;background:none;text-decoration:underline;color:var(--medio);font-size:13px}
+  .total{display:flex;justify-content:space-between;font-weight:700;padding:18px 0}
+  .nota{font-size:13px;color:var(--medio);margin-top:12px;text-align:center}
+  #enviar{width:100%}
+  #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--negro);color:#fff;padding:12px 20px;border-radius:99px;font-size:14px;z-index:30;opacity:0;pointer-events:none;transition:opacity .25s;white-space:nowrap}
+  #toast.ver{opacity:1}
+
+  @media (max-width:760px){
+    nav{display:none}
+    .hero{grid-template-columns:1fr;padding:40px 5vw}
+    .hero svg{max-width:340px;grid-row:1}
+    section{padding:40px 5vw}
+    .grid{grid-template-columns:1fr 1fr;gap:28px 10px}
+    .acciones{flex-direction:column}
+    .acciones select{flex:none;height:38px}
+  }
+</style>
+</head>
+<body>
+
+<div class="aviso">MUESTRA · Productos y precios de ejemplo</div>
+
+<header>
+  <a href="#" class="logo titulo" data-nombre></a>
+  <nav>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#como">Cómo comprar</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <button class="btn bolsa-btn" id="abrir">Mi pedido (<span id="cuenta">0</span>)</button>
+</header>
+
+<div class="hero">
+  <div>
+    <h1 class="titulo">Originales.<br><span>A precio<br>de outlet.</span></h1>
+    <p>Zapatillas y ropa deportiva seleccionadas una por una. Elige, aparta por WhatsApp y recibe en Quito y el Valle de los Chillos.</p>
+    <a href="#catalogo" class="btn claro">Ver catálogo</a>
+  </div>
+  <div id="hero-img" style="display:grid"></div>
+</div>
+
+<section id="catalogo">
+  <div class="cabecera">
+    <h2 class="titulo">Disponibles ahora</h2>
+    <div class="filtros" id="filtros"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="pasos" id="como">
+  <h2 class="titulo">Cómo comprar</h2>
+  <ol>
+    <li><b class="titulo">01</b><h3>Elige</h3><p>Escoge el producto y tu talla, y agrégalo a tu pedido.</p></li>
+    <li><b class="titulo">02</b><h3>Confirma</h3><p>Envía el pedido por WhatsApp y te confirmamos disponibilidad.</p></li>
+    <li><b class="titulo">03</b><h3>Recibe</h3><p>Coordinamos el pago y la entrega.</p></li>
+  </ol>
+</section>
+
+<section class="cta" id="contacto">
+  <h2 class="titulo">¿Buscas un modelo o talla?</h2>
+  <p>Escríbenos y lo buscamos por ti.</p>
+  <button class="btn" id="consulta">Escribir por WhatsApp</button>
+</section>
+
+<footer>
+  <div class="titulo" data-nombre></div>
+  <p>Vendedor independiente. No somos una tienda oficial ni estamos afiliados, patrocinados o autorizados por Nike, Inc. Las marcas mencionadas pertenecen a sus propietarios.</p>
+  <p>Precios y tallas sujetos a disponibilidad.</p>
+</footer>
+
+<dialog id="bolsa">
+  <div class="dlg-top">
+    <h2 class="titulo" style="font-size:30px">Mi pedido</h2>
+    <button class="cerrar" aria-label="Cerrar" id="cerrar">×</button>
+  </div>
+  <div id="items"></div>
+  <div class="total"><span>Total</span><span id="total"></span></div>
+  <button class="btn" id="enviar">Enviar por WhatsApp</button>
+  <p class="nota" id="nota"></p>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script>
+/* ===== EDITA AQUÍ ===================================================== */
+const TIENDA = {
+  nombre: "Zancada",
+  whatsapp: ""          // con código de país y sin "+", ej: 5939XXXXXXXX
+};
+
+// foto: ruta de tu propia foto (ej: "fotos/zapato1.jpg"). Si va vacía se muestra un dibujo.
+// antes: precio anterior; pon 0 para no mostrarlo.
+const CALZADO = ["38","39","40","41","42","43"], ROPA = ["S","M","L","XL"], UNICA = ["Única"];
+const PRODUCTOS = [
+  {nombre:"Nike Air Max",        cat:"Zapatillas", tipo:"Hombre",  precio:89, antes:130, tallas:CALZADO, etiqueta:"Oferta", dibujo:"zapato", color:"#222",    foto:""},
+  {nombre:"Nike Court Vision",   cat:"Zapatillas", tipo:"Unisex",  precio:59, antes:85,  tallas:CALZADO, etiqueta:"",       dibujo:"zapato", color:"#f7f7f7", foto:""},
+  {nombre:"Nike Revolution",     cat:"Zapatillas", tipo:"Running", precio:54, antes:75,  tallas:CALZADO, etiqueta:"Nuevo",  dibujo:"zapato", color:"#e8452c", foto:""},
+  {nombre:"Camiseta Dri-FIT",    cat:"Ropa",       tipo:"Hombre",  precio:19, antes:30,  tallas:ROPA,    etiqueta:"",       dibujo:"camiseta", color:"#2b4cd8", foto:""},
+  {nombre:"Hoodie Sportswear",   cat:"Ropa",       tipo:"Unisex",  precio:39, antes:65,  tallas:ROPA,    etiqueta:"Oferta", dibujo:"hoodie", color:"#4a4a4a", foto:""},
+  {nombre:"Mochila deportiva",   cat:"Accesorios", tipo:"Unisex",  precio:25, antes:40,  tallas:UNICA,   etiqueta:"",       dibujo:"mochila", color:"#1d1d1d", foto:""}
+];
+/* ===================================================================== */
+
+function dibujo(tipo, c){
+  const borde = 'stroke="#00000030" stroke-width="2"';
+  const formas = {
+    zapato:`<path d="M22 128C20 100 28 70 44 62c12-4 20 18 44 16 18-2 26-22 40-24l52 36c30 14 82 14 94 38 3 7 2 12-2 16H30c-6-4-8-9-8-16z" fill="${c}" ${borde}/>
+      <path d="M20 138h256c4 20-12 30-38 30H48c-20 0-30-12-28-30z" fill="#fff" ${borde}/>
+      <path d="M30 168h222l-6 8H40z" fill="#222"/>
+      <path d="M132 66l-16 18m32-6l-16 18m32-6l-16 18" stroke="#d6ff3f" stroke-width="6" stroke-linecap="round"/>
+      <path d="M24 114c40 20 110 24 150 8" fill="none" stroke="#ffffff80" stroke-width="4"/>`,
+    camiseta:`<path d="M105 20l-60 25-25 55 40 15 12-22v97h156V93l12 22 40-15-25-55-60-25c-10 28-80 28-90 0z" fill="${c}" ${borde}/>`,
+    hoodie:`<path d="M110 30C120 0 180 0 190 30l55 25 30 125h-38l-15-70v85H78v-85l-15 70H25L55 55z" fill="${c}" ${borde}/>
+      <path d="M110 30c5 45 75 45 80 0M110 150h80l12 35H98zM137 65v40m26-40v40" fill="none" stroke="#ffffff70" stroke-width="4"/>`,
+    mochila:`<path d="M125 45V25c0-18 50-18 50 0v20" fill="none" stroke="${c}" stroke-width="10"/>
+      <rect x="80" y="40" width="140" height="155" rx="50" fill="${c}" ${borde}/>
+      <rect x="100" y="115" width="100" height="62" rx="16" fill="none" stroke="#ffffff60" stroke-width="4"/>
+      <path d="M115 132h70" stroke="#d6ff3f" stroke-width="5"/>`
+  };
+  return `<svg viewBox="0 0 300 200" aria-hidden="true">${formas[tipo]}</svg>`;
+}
+
+const $ = id => document.getElementById(id);
+let pedido = [], filtro = "Todo", temporizador;
+
+document.querySelectorAll("[data-nombre]").forEach(e => e.textContent = TIENDA.nombre);
+$("hero-img").innerHTML = dibujo("zapato", "#e8452c");
+
+function avisar(texto){
+  $("toast").textContent = texto;
+  $("toast").classList.add("ver");
+  clearTimeout(temporizador);
+  temporizador = setTimeout(() => $("toast").classList.remove("ver"), 2200);
+}
+
+function pintarCatalogo(){
+  $("filtros").innerHTML = ["Todo", ...new Set(PRODUCTOS.map(p => p.cat))]
+    .map(c => `<button data-cat="${c}" aria-pressed="${c === filtro}">${c}</button>`).join("");
+  $("grid").innerHTML = PRODUCTOS.map((p, i) => (filtro !== "Todo" && p.cat !== filtro) ? "" : `
+    <article class="card">
+      <div class="foto">
+        ${p.foto ? `<img src="${p.foto}" alt="${p.nombre}" loading="lazy">` : dibujo(p.dibujo, p.color)}
+        ${p.etiqueta ? `<span class="etiqueta">${p.etiqueta}</span>` : ""}
+      </div>
+      <h3>${p.nombre}</h3>
+      <span class="tipo">${p.tipo} · ${p.cat}</span>
+      <span class="precio">$${p.precio}${p.antes ? `<s>$${p.antes}</s>` : ""}</span>
+      <div class="acciones">
+        <select id="talla${i}" aria-label="Talla de ${p.nombre}">
+          ${p.tallas.length > 1 ? '<option value="">Talla</option>' : ""}
+          ${p.tallas.map(t => `<option>${t}</option>`).join("")}
+        </select>
+        <button class="btn" data-add="${i}">Agregar</button>
+      </div>
+    </article>`).join("");
+}
+
+function pintarPedido(){
+  $("cuenta").textContent = pedido.length;
+  $("items").innerHTML = pedido.length ? pedido.map((x, i) => `
+    <div class="item">
+      <div><b>${x.p.nombre}</b><br>Talla ${x.talla}</div>
+      <div style="text-align:right"><b>$${x.p.precio}</b><br><button data-del="${i}">Quitar</button></div>
+    </div>`).join("") : '<p class="item">Todavía no agregas productos.</p>';
+  $("total").textContent = "$" + pedido.reduce((s, x) => s + x.p.precio, 0);
+  $("enviar").hidden = !pedido.length;
+  $("nota").textContent = "";
+}
+
+function whatsapp(mensaje){
+  if (!TIENDA.whatsapp) {
+    const falta = "Muestra: falta configurar el número de WhatsApp";
+    $("bolsa").open ? $("nota").textContent = falta : avisar(falta);
+    return;
+  }
+  window.open(`https://wa.me/${TIENDA.whatsapp}?text=${encodeURIComponent(mensaje)}`, "_blank", "noopener");
+}
+
+document.addEventListener("click", e => {
+  const d = e.target.dataset;
+  if (d.cat) { filtro = d.cat; pintarCatalogo(); }
+  if (d.add) {
+    const talla = $("talla" + d.add).value;
+    if (!talla) { avisar("Elige una talla primero"); return; }
+    pedido.push({p: PRODUCTOS[d.add], talla});
+    pintarPedido();
+    avisar("Agregado a tu pedido");
+  }
+  if (d.del) { pedido.splice(d.del, 1); pintarPedido(); }
+});
+$("abrir").onclick = () => { pintarPedido(); $("bolsa").showModal(); };
+$("cerrar").onclick = () => $("bolsa").close();
+$("enviar").onclick = () => whatsapp("Hola, quiero pedir:\n" +
+  pedido.map(x => `- ${x.p.nombre}, talla ${x.talla}: $${x.p.precio}`).join("\n") +
+  `\nTotal: ${$("total").textContent}`);
+$("consulta").onclick = () => whatsapp("Hola, estoy buscando un modelo o talla.");
+
+pintarCatalogo();
+pintarPedido();
+</script>
+</body>
+</html>
