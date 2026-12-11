@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   poweredByHeader: false,
+  // Oculta el botón "N" de Next.js que aparece solo en desarrollo (npm run dev).
+  devIndicators: false,
   async headers() {
     return [
       {
